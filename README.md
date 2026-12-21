@@ -1,24 +1,35 @@
 # Bapun's Center for Academic Excellence
 
-A responsive academic support website built with Python and Flask. Update the
-center's introduction and programs in
-[`src/pradeep_pers/profile.py`](src/pradeep_pers/profile.py).
+This repository contains two versions of the center's website:
 
-## Learning content
+- The existing public static site is [`index.html`](index.html), deployed to
+  [GitHub Pages](https://pradeeppjh-afk.github.io/pradeep-pers/).
+- The Flask version is in `src/pradeep_pers/`; its editable introduction and
+  programs are in [`profile.py`](src/pradeep_pers/profile.py). The Flask
+  version omits contact details until they are confirmed.
 
-The Mathematics & Science program includes a practical example of inertia:
-why passengers continue moving forward when a car stops suddenly, and how a
-seat belt helps bring them to rest with the car. This site can grow into a
-knowledge base by adding more topic explanations and real-world examples.
+## Preview the static site
 
-## Run locally
+From the repository root, run:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000/>. Tailwind CSS and Google Fonts load from
+external CDNs, so an internet connection is needed for those styles and fonts.
+
+The [Pages workflow](.github/workflows/pages.yml) deploys the root static site
+when `main` is updated or the workflow is run manually.
+
+## Run the Flask version
 
 ```bash
 python -m pip install -e .
 pradeep-pers
 ```
 
-Then open http://127.0.0.1:8000. You can choose a different address with:
+Then open <http://127.0.0.1:8000>. To choose a different address:
 
 ```bash
 pradeep-pers --host 0.0.0.0 --port 8080
@@ -30,10 +41,9 @@ pradeep-pers --host 0.0.0.0 --port 8080
 python -m unittest discover -s tests -v
 ```
 
-## Deploy to Render
+## Deploy the Flask version to Render
 
 The included [`render.yaml`](render.yaml) configures a free public web service.
 Connect this GitHub repository in Render and create a Blueprint from the
-repository to deploy it. Contact information is intentionally omitted from the
-public site for now; add confirmed details to `profile.py` and the contact
-section in the template when they are ready.
+repository to deploy the Flask version. This will be a separate deployment
+from the existing GitHub Pages site.
