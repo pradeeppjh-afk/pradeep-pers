@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#173b32" />
+  <meta name="description" content="A beginner-friendly guide to how AI systems are built on software engineering foundations, for students and teachers." />
+  <title>Before the AI: Building on Software Foundations | Bapun's Center</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172a26;
+      --forest: #173b32;
+      --paper: #f7f5ef;
+      --white: #fffefa;
+      --muted: #596961;
+      --line: #e2e5dc;
+      --gold: #d5a94f;
+      --sans: "Segoe UI", Arial, sans-serif;
+      --serif: Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.7; }
+    a { color: var(--forest); }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .wrap { width: min(100% - 2rem, 850px); margin-inline: auto; }
+    .topbar { padding: 1rem 0; border-bottom: 1px solid var(--line); background: var(--white); }
+    .topbar a { font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    main { padding: clamp(2rem, 6vw, 4.5rem) 0; }
+    .eyebrow { color: var(--forest); font-size: .82rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1, h2 { font-family: var(--serif); font-weight: 500; }
+    h1 { max-width: 760px; margin: .5rem 0 1rem; font-size: clamp(2.4rem, 7vw, 4.5rem); letter-spacing: -.035em; }
+    h2 { margin: 0 0 .8rem; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+    h3 { margin: 0 0 .45rem; font-size: 1.1rem; }
+    p { margin: .5rem 0 1rem; }
+    .intro { max-width: 700px; color: var(--muted); font-size: 1.13rem; }
+    .callout { margin: 2rem 0; padding: 1.2rem 1.4rem; border-left: 5px solid var(--gold); border-radius: 0 12px 12px 0; background: var(--white); }
+    .section { margin-top: 3rem; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .85rem; margin-top: 1.2rem; }
+    .card { padding: 1.15rem; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+    .number { display: inline-grid; width: 2rem; height: 2rem; margin-bottom: .6rem; place-items: center; border-radius: 50%; background: var(--forest); color: white; font-weight: 800; }
+    .muted { color: var(--muted); }
+    .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1rem; }
+    .activity, .interest { padding: 1.35rem; border-radius: 16px; background: #e9eee5; }
+    .interest { background: #f0eadc; }
+    .terms { display: grid; grid-template-columns: minmax(110px, .7fr) 2fr; gap: .55rem 1rem; }
+    .terms dt { font-weight: 800; }
+    .terms dd { margin: 0; color: var(--muted); }
+    footer { padding: 1.3rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+    @media (max-width: 520px) { .terms { grid-template-columns: 1fr; gap: .1rem; } .terms dd { margin-bottom: .6rem; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap"><a href="./">Bapun's Center for Academic Excellence</a></div>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow">A first conversation about AI</p>
+    <h1>Before the AI, build the foundations.</h1>
+    <p class="intro">An AI system is not magic sitting by itself. It is one part of a larger piece of software—planned, built, tested and cared for by people. You can understand that system even before you know how to code.</p>
+
+    <div class="callout">
+      <strong>The central idea:</strong> good AI depends on good software engineering. First understand the people and problem; then build the software around the AI; finally test the whole system and take responsibility for how it is used.
+    </div>
+
+    <section class="section" aria-labelledby="process-title">
+      <h2 id="process-title">The building blocks, in order</h2>
+      <p class="muted">Imagine a school wants to help learners find the right kind of practice question.</p>
+      <div class="steps">
+        <article class="card"><span class="number">1</span><h3>Understand the need</h3><p>Who needs help? What would useful help look like? A clear problem prevents building a tool nobody needs.</p></article>
+        <article class="card"><span class="number">2</span><h3>Set boundaries</h3><p>Decide what the tool may do, what it must not do, and what information it truly needs. Protect people's privacy.</p></article>
+        <article class="card"><span class="number">3</span><h3>Design the steps</h3><p>Plan what goes in, what happens, and what comes out. This is the algorithm—the recipe for solving a problem.</p></article>
+        <article class="card"><span class="number">4</span><h3>Build the software</h3><p>Code connects the screen, information, rules, and services. A person should get a clear result and know what to do next.</p></article>
+        <article class="card"><span class="number">5</span><h3>Test and improve</h3><p>Try ordinary cases, unusual cases, and mistakes. Check whether results are correct, fair, safe, and understandable.</p></article>
+        <article class="card"><span class="number">6</span><h3>Release and care</h3><p>Put the tool where people can use it, watch for problems, listen to feedback, and keep improving it.</p></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="difference-title">
+      <h2 id="difference-title">Where does AI fit?</h2>
+      <div class="compare">
+        <article class="card">
+          <h3>Classical software: rules we write</h3>
+          <p>We give the computer explicit instructions. For example: “If the question says ‘fractions’, show the fractions practice set.” The same input follows the same rule.</p>
+        </article>
+        <article class="card">
+          <h3>AI: patterns learned from examples</h3>
+          <p>A machine-learning model studies examples and learns patterns that help it make a prediction, such as which topic a new question is probably about. It can be uncertain or wrong.</p>
+        </article>
+      </div>
+      <p class="callout"><strong>An AI system combines both.</strong> Ordinary software still receives the question, protects it, calls the model, checks or presents the response, and lets a person use it. AI does not remove the need for clear requirements, careful code, testing, or human judgement.</p>
+    </section>
+
+    <section class="section" aria-labelledby="analogy-title">
+      <h2 id="analogy-title">A classroom analogy</h2>
+      <p>Think of a helpful study desk. The <strong>software</strong> is the desk, the sign-in rules, and the way a learner asks for help. The <strong>AI model</strong> is like a new assistant who has practised with many examples and can suggest a likely next step. A <strong>teacher</strong> checks whether that suggestion is appropriate. The assistant can help, but should not pretend to know everything.</p>
+      <p>If we give it a teacher-approved reference book to consult while answering, that is similar to <strong>retrieval-augmented generation (RAG)</strong>. If we further train a model on selected examples to change its response patterns, that is <strong>fine-tuning</strong>. Neither replaces the software around the model or the need to test its answers.</p>
+    </section>
+
+    <section class="section" aria-labelledby="activity-title">
+      <h2 id="activity-title">Try it together: sort the questions</h2>
+      <div class="activity">
+        <ol>
+          <li>Write 8–12 made-up questions on paper and label each as maths, science, or language.</li>
+          <li>First sort them using a simple rule you agree on. Notice where the rule is unclear.</li>
+          <li>Now imagine a model has learned from labelled examples. Ask which new questions it might classify incorrectly, and why.</li>
+          <li>Discuss how the software should respond when it is unsure: perhaps show its uncertainty or ask a teacher.</li>
+        </ol>
+        <p><strong>Learning point:</strong> examples, rules, model predictions, testing, and human review each have a different job. Use invented examples only—never put real student details into this activity.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="words-title">
+      <h2 id="words-title">A few useful words</h2>
+      <dl class="terms">
+        <dt>Data</dt><dd>Examples or information used by software or to teach a model.</dd>
+        <dt>Algorithm</dt><dd>A clear sequence of steps for solving a problem.</dd>
+        <dt>Model</dt><dd>A system trained on examples to find patterns and make predictions or generate responses.</dd>
+        <dt>Test</dt><dd>A planned check that shows where a system works and where it fails.</dd>
+        <dt>Deployment</dt><dd>Making a tested system available for people to use.</dd>
+        <dt>Human review</dt><dd>A person checking important or uncertain results and deciding what to do.</dd>
+      </dl>
+    </section>
+
+    <section class="section interest" aria-labelledby="interest-title">
+      <h2 id="interest-title">Would learners like to explore this?</h2>
+      <p>Teachers can try a quick, no-account interest check: ask learners to choose <strong>Interested</strong>, <strong>Maybe</strong>, or <strong>Not now</strong>, then invite them to name one topic they are curious about. Count responses without names or personal details. Use that feedback to decide whether to offer a next lesson.</p>
+      <p>Possible next topics: how ordinary programs follow rules; how examples teach a model; how to test AI answers; or how to protect people when building software.</p>
+    </section>
+
+    <section class="section" aria-labelledby="reflect-title">
+      <h2 id="reflect-title">Think it through</h2>
+      <ul>
+        <li>What should we understand before we start building?</li>
+        <li>How is a written rule different from a model's prediction?</li>
+        <li>Who should check an AI suggestion that could affect a learner?</li>
+        <li>What would you want to learn next?</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">A learning introduction from Bapun's Center for Academic Excellence. AI can make mistakes; this lesson is for discussion and does not provide a live AI service. <a href="./">Return to the main site</a>.</div>
+  </footer>
+</body>
+</html>
