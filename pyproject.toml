@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pradeep-pers"
+version = "0.1.0"
+description = "A responsive academic support website built with Flask."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["Flask>=3.0,<4.0", "gunicorn>=23.0,<24.0"]
+
+[project.scripts]
+pradeep-pers = "pradeep_pers.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pradeep_pers = ["templates/*.html", "static/*.css"]

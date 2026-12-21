@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: pradeep-pers
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: "gunicorn --bind 0.0.0.0:$PORT pradeep_pers.app:app"
+    healthCheckPath: /

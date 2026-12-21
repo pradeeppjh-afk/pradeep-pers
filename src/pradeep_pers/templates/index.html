@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Focused academic support and practical learning at {{ profile.name }}.">
+    <title>{{ profile.name }} | Academic Excellence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="{{ profile.name }} home">{{ profile.name }}</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <p class="eyebrow">ACADEMIC SUPPORT <span aria-hidden="true">/</span> STUDENT SUCCESS</p>
+        <h1>{{ profile.role }}<br><span>with curiosity.</span></h1>
+        <p class="intro">{{ profile.intro }}</p>
+        <a class="button" href="#programs">Explore our programs <span aria-hidden="true">↓</span></a>
+        <div class="hero-mark" aria-hidden="true">B.</div>
+      </section>
+
+      <section class="content-section about" id="about">
+        <p class="section-label">01 / ABOUT</p>
+        <div>
+          <h2>Focused support for every learner</h2>
+          <p>{{ profile.about }}</p>
+        </div>
+      </section>
+
+      <section class="content-section programs" id="programs">
+        <p class="section-label">02 / OUR PROGRAMS</p>
+        <div>
+          <h2>Build skills for what’s next</h2>
+          <div class="program-list">
+            {% for program in profile.programs %}
+              <article class="program-card">
+                <div class="program-heading">
+                  <h3>{{ program.name }}</h3>
+                  <span class="program-number">{{ "%02d"|format(loop.index) }}</span>
+                </div>
+                {% if program.description %}
+                  <p>{{ program.description }}</p>
+                {% endif %}
+                {% if program.topics %}
+                  <ul class="tags" aria-label="Topics covered">
+                    {% for topic in program.topics %}
+                      <li>{{ topic }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <p class="section-label">03 / CONTACT</p>
+        <div>
+          <h2>Get in touch</h2>
+          <p>Contact details will be added soon.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 {{ profile.name }}</span>
+      <a href="#home">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
