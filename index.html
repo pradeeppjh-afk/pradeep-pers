@@ -162,6 +162,16 @@
     .modal-panel {
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
     }
+    #closeAuthDialog {
+      flex-shrink: 0;
+      min-width: 76px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      font-size: 0.875rem;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-forest-800 selection:text-white">
@@ -1067,7 +1077,10 @@ for symbol in phrase.lower():
           <h2 id="authDialogTitle" class="mt-1 font-serif text-2xl font-bold text-forest-900">Sign in to your account</h2>
           <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">This is a front-end preview only. Do not enter real passwords or sensitive information; accounts, OTPs, AI services, and permissions are not connected.</p>
         </div>
-        <button type="button" id="closeAuthDialog" aria-label="Close account access" class="rounded-xl px-3 py-2 text-xl font-bold text-forest-800 hover:bg-forest-100">&times;</button>
+        <button type="button" id="closeAuthDialog" aria-label="Close account access" class="rounded-xl border border-forest-800/20 px-3 py-2 font-bold text-forest-800 shadow-sm hover:bg-forest-100">
+          <span aria-hidden="true" class="text-xl leading-none">&times;</span>
+          <span>Close</span>
+        </button>
       </header>
 
       <div class="space-y-6 p-5 sm:p-7">
@@ -1541,6 +1554,12 @@ for symbol in phrase.lower():
 
     document.getElementById('closeAuthDialog').addEventListener('click', () => {
       authDialog.close();
+    });
+
+    authDialog.addEventListener('click', (event) => {
+      if (event.target === authDialog) {
+        authDialog.close();
+      }
     });
 
     authDialog.addEventListener('close', () => {
