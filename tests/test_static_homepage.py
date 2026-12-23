@@ -14,6 +14,15 @@ class StaticHomepageTests(unittest.TestCase):
         self.assertIn('href="ai-foundations.html"', homepage)
         self.assertIn("Before the AI, build the foundations.", deck)
 
+    def test_homepage_has_accessible_ai_foundations_slide_preview(self) -> None:
+        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+
+        self.assertIn('aria-roledescription="carousel"', homepage)
+        self.assertIn('id="previousLearningDeckSlide"', homepage)
+        self.assertIn('id="nextLearningDeckSlide"', homepage)
+        self.assertIn('id="learningDeckPosition"', homepage)
+        self.assertEqual(homepage.count('<article data-deck-slide'), 5)
+
 
 if __name__ == "__main__":
     unittest.main()
