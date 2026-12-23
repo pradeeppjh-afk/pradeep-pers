@@ -185,7 +185,7 @@
     }
 
     @media (min-width: 1280px) {
-      .site-main-nav-row {
+      header .site-main-nav-row {
         display: grid;
         grid-template-areas:
           "brand search action"
@@ -198,11 +198,14 @@
         padding-block: 0.75rem;
       }
 
-      .site-brand {
+      header .site-brand {
         grid-area: brand;
+        justify-self: start;
+        flex-shrink: 0;
       }
 
-      .site-desktop-nav {
+      header .site-desktop-nav {
+        display: flex;
         grid-area: nav;
         justify-self: center;
         justify-content: center;
@@ -219,11 +222,15 @@
         flex-shrink: 0;
       }
 
-      .site-search {
+      header .site-brand-copy {
+        white-space: nowrap;
+      }
+
+      header .site-search {
         grid-area: search;
       }
 
-      .site-nav-action {
+      header .site-nav-action {
         grid-area: action;
       }
 
@@ -333,7 +340,7 @@
               <path d="M16 78 Q50 72 84 78 L84 82 Q50 77 16 82 Z" fill="#1B4332"/>
             </svg>
           </div>
-          <div>
+          <div class="site-brand-copy">
             <span class="block font-serif font-bold text-base sm:text-lg text-forest-800 leading-tight tracking-tight">
               BAPUN'S CENTER
             </span>
