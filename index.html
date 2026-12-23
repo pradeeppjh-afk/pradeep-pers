@@ -206,14 +206,17 @@
         grid-area: nav;
         justify-self: center;
         justify-content: center;
+        flex-wrap: wrap;
         width: 100%;
         gap: clamp(0.75rem, 1.25vw, 1.25rem);
+        row-gap: 0.65rem;
         padding-top: 0.5rem;
         border-top: 1px solid rgb(27 67 50 / 12%);
       }
 
       .site-desktop-nav a {
         white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .site-search {
