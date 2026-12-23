@@ -274,6 +274,21 @@
           <a href="#contact" class="hover:text-forest-700 transition">Contact Us</a>
         </nav>
 
+        <!-- Audience-Aware Site Search -->
+        <form id="siteSearchForm" role="search" class="relative hidden lg:flex items-center gap-2" aria-label="Search this website">
+          <label for="siteSearchPerspective" class="sr-only">Search perspective</label>
+          <select id="siteSearchPerspective" class="rounded-lg border border-forest-800/20 bg-white px-2 py-2 text-xs font-semibold text-forest-800 focus:border-forest-800 focus:outline-none">
+            <option value="all">All</option>
+            <option value="students">Students</option>
+            <option value="parents">Parents</option>
+            <option value="teachers">Teachers</option>
+          </select>
+          <label for="siteSearchInput" class="sr-only">Search the website</label>
+          <input id="siteSearchInput" type="search" autocomplete="off" placeholder="Search the site" class="w-36 rounded-lg border border-forest-800/20 bg-white px-3 py-2 text-xs text-charcoal placeholder:text-slate-400 focus:w-48 focus:border-forest-800 focus:outline-none transition-all" />
+          <button type="submit" class="rounded-lg bg-forest-800 px-3 py-2 text-xs font-bold text-white transition hover:bg-forest-900" aria-label="Submit site search">Search</button>
+          <span id="siteSearchStatus" role="status" aria-live="polite" class="absolute right-0 top-full mt-1 whitespace-nowrap rounded-lg bg-white px-2 py-1 text-[11px] font-semibold text-forest-800 shadow-sm"></span>
+        </form>
+
         <!-- Primary Call to Action: Reach Out / Donate -->
         <div class="hidden sm:flex items-center gap-3">
           <a href="mailto:Pradeep.pjh@gmail.com?subject=Support%20Learning%20Inquiry" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-forest-800 text-white hover:bg-forest-900 transition shadow-soft flex items-center gap-2">
@@ -291,6 +306,19 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-forest-800/10 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <form id="mobileSiteSearchForm" role="search" class="grid grid-cols-[6rem_1fr_auto] gap-2 pb-3" aria-label="Search this website on mobile">
+        <label for="mobileSiteSearchPerspective" class="sr-only">Search perspective</label>
+        <select id="mobileSiteSearchPerspective" class="rounded-lg border border-forest-800/20 bg-white px-2 py-2.5 text-xs font-semibold text-forest-800 focus:border-forest-800 focus:outline-none">
+          <option value="all">All</option>
+          <option value="students">Students</option>
+          <option value="parents">Parents</option>
+          <option value="teachers">Teachers</option>
+        </select>
+        <label for="mobileSiteSearchInput" class="sr-only">Search the website</label>
+        <input id="mobileSiteSearchInput" type="search" autocomplete="off" placeholder="Search the site" class="min-w-0 rounded-lg border border-forest-800/20 px-3 py-2.5 text-sm focus:border-forest-800 focus:outline-none" />
+        <button type="submit" class="rounded-lg bg-forest-800 px-3 py-2.5 text-xs font-bold text-white">Search</button>
+        <span id="mobileSiteSearchStatus" role="status" aria-live="polite" class="col-span-3 text-xs font-semibold text-forest-800"></span>
+      </form>
       <a href="#philosophy" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-forest-50 text-forest-900">Our Approach</a>
       <a href="#excellence" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-forest-50 text-forest-900">Programs</a>
       <a href="#learning-lab" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-forest-50 text-forest-900">Learning Lab: Software &amp; AI</a>
@@ -557,7 +585,7 @@
 
       <!-- Programs Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="programsGrid">
-        <article data-category="stem" class="program-card bg-white rounded-2xl overflow-hidden border border-forest-800/10 shadow-soft flex flex-col">
+        <article data-category="stem" data-search-entry="students parents teachers mathematics science physics chemistry biology cbse icse state board" class="program-card bg-white rounded-2xl overflow-hidden border border-forest-800/10 shadow-soft flex flex-col">
           <div class="h-48 overflow-hidden relative bg-forest-100">
             <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=700&q=80" alt="Science and Mathematics laboratory learning" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/1B4332/FAF9F6?text=Math+%26+Science'" />
             <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-forest-900/90 text-amber-400">Classes 2–10</span>
@@ -574,7 +602,7 @@
           </div>
         </article>
 
-        <article data-category="stem" class="program-card bg-white rounded-2xl overflow-hidden border border-forest-800/10 shadow-soft flex flex-col">
+        <article data-category="stem" data-search-entry="students parents teachers computer science coding ai python java technology internet ethics" class="program-card bg-white rounded-2xl overflow-hidden border border-forest-800/10 shadow-soft flex flex-col">
           <div class="h-48 overflow-hidden relative bg-forest-100">
             <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=700&q=80" alt="Computer Science and AI coding education" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/1B4332/FAF9F6?text=Computer+Science+%26+AI'" />
             <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-amber-600 text-white">Future Tech Lab</span>
@@ -591,7 +619,7 @@
           </div>
         </article>
 
-        <article data-category="humanities" class="program-card bg-white rounded-2xl overflow-hidden border border-forest-800/10 shadow-soft flex flex-col">
+        <article data-category="humanities" data-search-entry="students parents teachers english grammar writing public speaking oriya hindi" class="program-card bg-white rounded-2xl overflow-hidden border border-forest-800/10 shadow-soft flex flex-col">
           <div class="h-48 overflow-hidden relative bg-forest-100">
             <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=700&q=80" alt="English literature, writing and public speaking" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/1B4332/FAF9F6?text=English+%26+Oratory'" />
             <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-forest-900/90 text-amber-400">Languages: EN / HI / OR</span>
@@ -608,7 +636,7 @@
           </div>
         </article>
 
-        <article data-category="humanities" class="program-card bg-white rounded-2xl overflow-hidden border border-forest-800/10 shadow-soft flex flex-col">
+        <article data-category="humanities" data-search-entry="students parents teachers history civics economics politics geography sociology constitution" class="program-card bg-white rounded-2xl overflow-hidden border border-forest-800/10 shadow-soft flex flex-col">
           <div class="h-48 overflow-hidden relative bg-forest-100">
             <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=80" alt="History, Civics, Economics and Political Science library" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/1B4332/FAF9F6?text=Social+%26+Political+Science'" />
             <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-forest-900/90 text-amber-400">Active Citizenship</span>
@@ -625,7 +653,7 @@
           </div>
         </article>
 
-        <article data-category="holistic" class="program-card bg-white rounded-2xl overflow-hidden border border-forest-800/10 shadow-soft flex flex-col">
+        <article data-category="holistic" data-search-entry="students parents teachers health biology brain heart lungs nutrition hygiene" class="program-card bg-white rounded-2xl overflow-hidden border border-forest-800/10 shadow-soft flex flex-col">
           <div class="h-48 overflow-hidden relative bg-forest-100">
             <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=80" alt="Healthcare and human biology student education" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/1B4332/FAF9F6?text=Health+%26+Human+Biology'" />
             <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-emerald-700 text-white">Health Literacy</span>
@@ -642,7 +670,7 @@
           </div>
         </article>
 
-        <article data-category="holistic" class="program-card bg-white rounded-2xl overflow-hidden border border-forest-800/10 shadow-soft flex flex-col">
+        <article data-category="holistic" data-search-entry="students parents teachers mindfulness yoga spirituality personality stress wellbeing" class="program-card bg-white rounded-2xl overflow-hidden border border-forest-800/10 shadow-soft flex flex-col">
           <div class="h-48 overflow-hidden relative bg-forest-100">
             <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=80" alt="Mindfulness, meditation and holistic personality growth" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/1B4332/FAF9F6?text=Wisdom+%26+Mindfulness'" />
             <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-amber-600 text-white">Mind, Body &amp; Spirit</span>
@@ -1385,7 +1413,58 @@ for symbol in phrase.lower():
         button.classList.toggle('text-forest-800', !selected);
         button.classList.toggle('hover:bg-forest-100', !selected);
       });
+      const perspective = document.getElementById('siteSearchPerspective');
+      const mobilePerspective = document.getElementById('mobileSiteSearchPerspective');
+      if (perspective) perspective.value = audience;
+      if (mobilePerspective) mobilePerspective.value = audience;
     }
+
+    function runSiteSearch(query, perspective, statusElement) {
+      const normalizedQuery = query.trim().toLowerCase();
+      const cards = Array.from(document.querySelectorAll('.program-card'));
+
+      if (!normalizedQuery) {
+        cards.forEach((card) => {
+          card.style.display = '';
+          card.setAttribute('aria-hidden', 'false');
+        });
+        statusElement.textContent = `${cards.length} programs available`;
+        return;
+      }
+
+      const terms = normalizedQuery.split(/\s+/).filter(Boolean);
+      let matches = [];
+
+      cards.forEach((card) => {
+        const searchable = `${card.dataset.searchEntry || ''} ${card.textContent || ''}`.toLowerCase();
+        const audienceMatches = perspective === 'all' || searchable.includes(perspective);
+        const visible = audienceMatches && terms.every((term) => searchable.includes(term));
+        card.style.display = visible ? '' : 'none';
+        card.setAttribute('aria-hidden', String(!visible));
+        if (visible) matches.push(card);
+      });
+
+      statusElement.textContent = `${matches.length} ${matches.length === 1 ? 'result' : 'results'} found`;
+      if (matches.length) {
+        document.getElementById('excellence').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        matches[0].focus?.();
+      }
+    }
+
+    function handleSiteSearch(event, inputId, perspectiveId, statusId) {
+      event.preventDefault();
+      const input = document.getElementById(inputId);
+      const perspective = document.getElementById(perspectiveId).value;
+      const status = document.getElementById(statusId);
+      runSiteSearch(input.value, perspective, status);
+    }
+
+    document.getElementById('siteSearchForm').addEventListener('submit', (event) => {
+      handleSiteSearch(event, 'siteSearchInput', 'siteSearchPerspective', 'siteSearchStatus');
+    });
+    document.getElementById('mobileSiteSearchForm').addEventListener('submit', (event) => {
+      handleSiteSearch(event, 'mobileSiteSearchInput', 'mobileSiteSearchPerspective', 'mobileSiteSearchStatus');
+    });
 
     function filterPrograms(category, activeButton) {
       document.querySelectorAll('.program-card').forEach((card) => {
